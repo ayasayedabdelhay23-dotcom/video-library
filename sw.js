@@ -1,4 +1,4 @@
-const CACHE = 'vl-v1';
+const CACHE = 'vl-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,8 +16,13 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'api.github.com') return;
   if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return;
 
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('index.html')));
+  if (req.mode === 'navigate' || req.destination === 'script' || req.destination === 'style') {
+    e.respondWith(
+      fetch(req).then(res => {
+        if (res && res.ok) caches.open(CACHE).then(c => c.put(req, res.clone()));
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || caches.match('index.html')))
+    );
     return;
   }
   e.respondWith(
