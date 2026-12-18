@@ -83,7 +83,7 @@ function durOf(slug, file) {
 function rememberDur(slug, file, secs) {
   if (!secs || !isFinite(secs)) return;
   const d = load('vl:dur') || {};
-  const m = Math.floor(secs / 60), s = Math.round(secs % 60);
+  const total = Math.round(secs), m = Math.floor(total / 60), s = total % 60;
   d[slug + '/' + file] = m + ':' + String(s).padStart(2,'0');
   store('vl:dur', d);
 }
