@@ -6,6 +6,7 @@ const ROOT  = ''; // مسارات نسبية: تشتغل على GitHub Pages و�
 const SERIES = [
   { slug:'frontend', name:'الفرونت إند من الصفر', ico:'ف', desc:'HTML و CSS من الأول، حلقة ورا حلقة', accent:'#5C3268' },
   { slug:'backend',  name:'الباك إند',              ico:'ب', desc:'السيرفر وقواعد البيانات لما نبدأ', accent:'#7C5A86' },
+  { slug:'university', name:'الجامعة', ico:'ج', desc:'ملازم ومحاضرات الجامعة، جزء ورا جزء', accent:'#8A6E9E' },
   { slug:'reels',    name:'ريلزات الصفحة',          ico:'ر', desc:'ريلز قصيرة للصفحة، فكرة واحدة في كل ريل', accent:'#BCD1C7' },
   { slug:'english',  name:'مسار الإنجليزي',         ico:'E', desc:'دروس الإنجليزي على قناة English Path', accent:'#9DBFB2' },
   { slug:'tiktok',   name:'شورتس تيك توك',          ico:'T', desc:'شورتس رأسية جاهزة للنشر', accent:'#E8DEDE' },
