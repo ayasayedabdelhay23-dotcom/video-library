@@ -12,14 +12,18 @@ const SERIES = [
   { slug:'kdp',      name:'أغلفة الكتب',            ico:'K', desc:'أغلفة ومصادر الكتب على أمازون', accent:'#D8C7D9' }
 ];
 
-/* لقطة من المكتبة الحالية: تُستخدم لو الشبكة أو GitHub API وقع */
+/* لقطة احتياطية: تُستخدم بس لو GitHub API وقع أول مرة على الجهاز */
 const SEED = {
   frontend: [
-    { file:'ep3-main-hook.mp4', title:'الحلقة ٣ — أساسيات CSS (النسخة الكاملة)', size:16819828, kind:'long', dur:'10:11' },
-    { file:'ep3-short-v3.mp4',  title:'ريل الحلقة ٣ — صفحة نص عادي بقت موقع',    size:1594260,  kind:'reel', dur:'0:46' },
-    { file:'fe-intro-45.mp4',   title:'مقدمة الفرونت إند — ٤٥ ثانية',            size:7107575,  kind:'reel', dur:'0:45' }
+    { file:'الحلقة-٣-أساسيات-CSS.mp4', size:16819828, kind:'long', dur:'10:11' }
+  ],
+  reels: [
+    { file:'ريل-الحلقة-٣-أساسيات-CSS.mp4', size:1594260, kind:'reel', dur:'0:46' },
+    { file:'مقدمة-سلسلة-الفرونت-إند-٤٥-ثانية.mp4', size:7107575, kind:'reel', dur:'0:45' }
   ]
 };
+
+const KIND_BY_SERIES = { reels:'reel', tiktok:'reel', english:'reel' };
 
 const TTL = 90 * 1000;
 const $ = (s, r) => (r || document).querySelector(s);
@@ -49,7 +53,8 @@ function kindFor(slug, file) {
   const s = seedFor(slug).find(v => v.file === file);
   if (s && s.kind) return s.kind;
   const n = file.toLowerCase();
-  return /(short|reel|vert|9x16|tiktok)/.test(n) ? 'reel' : 'long';
+  if (/(short|reel|vert|9x16|tiktok)/.test(n)) return 'reel';
+  return KIND_BY_SERIES[slug] || 'long';
 }
 
 async function listSeries(slug) {
