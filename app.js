@@ -71,8 +71,11 @@ async function loadManifest() {
 
 function merge(base, extra) {
   const byFile = new Map();
-  (base || []).forEach(v => byFile.set(v.file, { file: v.file, size: v.size || 0 }));
-  (extra || []).forEach(v => byFile.set(v.file, { file: v.file, size: v.size || (byFile.get(v.file) || {}).size || 0 }));
+  (base || []).forEach(v => byFile.set(v.file, { file: v.file, size: v.size || 0, drive: v.drive }));
+  (extra || []).forEach(v => {
+    const prev = byFile.get(v.file) || {};
+    byFile.set(v.file, { file: v.file, size: v.size || prev.size || 0, drive: prev.drive || v.drive });
+  });
   return [...byFile.values()];
 }
 
@@ -112,6 +115,9 @@ function rememberDur(slug, file, secs) {
 function videoCard(slug, v) {
   const title = titleFor(slug, v.file);
   const url = 'videos/' + slug + '/' + enc(v.file);
+  const src = v.drive
+    ? 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v.drive) + '&export=download&confirm=t'
+    : url;
   const poster = 'posters/' + slug + '/' + enc(v.file.replace(/\.[^.]+$/, '.jpg'));
   const kind = kindFor(slug, v.file);
   const dur = durOf(slug, v.file);
@@ -131,13 +137,13 @@ function videoCard(slug, v) {
       '<div class="vmeta"><span class="js-dur">' + (dur || '') + '</span><span>' + fmtSize(v.size) + '</span></div>' +
       '<div class="actions">' +
         '<button class="btn primary" data-play="1">▶ تشغيل</button>' +
-        '<a class="btn ghost" download="' + title.replace(/"/g,'') + '.mp4" href="' + url + '">⬇ تنزيل</a>' +
+        '<a class="btn ghost" download="' + title.replace(/"/g,'') + '.mp4" href="' + src + '">⬇ تنزيل</a>' +
       '</div>' +
     '</div>';
-  el.querySelectorAll('[data-play]').forEach(n => n.addEventListener('click', e => { e.preventDefault(); play(title, url); }));
+  el.querySelectorAll('[data-play]').forEach(n => n.addEventListener('click', e => { e.preventDefault(); play(title, src); }));
   const meta = el.querySelector('.js-dur');
   const probe = document.createElement('video');
-  probe.preload = 'metadata'; probe.muted = true; probe.src = url;
+  probe.preload = 'metadata'; probe.muted = true; probe.src = src;
   probe.addEventListener('loadedmetadata', () => {
     if (isFinite(probe.duration) && probe.duration > 0) {
       rememberDur(slug, v.file, probe.duration);
