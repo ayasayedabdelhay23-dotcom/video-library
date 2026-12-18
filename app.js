@@ -57,10 +57,31 @@ function kindFor(slug, file) {
   return KIND_BY_SERIES[slug] || 'long';
 }
 
+let MANIFEST = null, manifestTried = false;
+
+async function loadManifest() {
+  if (MANIFEST || manifestTried) return MANIFEST;
+  manifestTried = true;
+  try {
+    const r = await fetch('data/library.json?b=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' });
+    if (r.ok) MANIFEST = await r.json();
+  } catch (e) {}
+  return MANIFEST;
+}
+
+function merge(base, extra) {
+  const byFile = new Map();
+  (base || []).forEach(v => byFile.set(v.file, { file: v.file, size: v.size || 0 }));
+  (extra || []).forEach(v => byFile.set(v.file, { file: v.file, size: v.size || (byFile.get(v.file) || {}).size || 0 }));
+  return [...byFile.values()];
+}
+
 async function listSeries(slug) {
   const key = 'vl:list:' + slug;
   const c = load(key);
-  if (c && Date.now() - c.t < TTL) return c.v;
+  const man = await loadManifest();
+  const base = (man && man.series && man.series[slug]) ? man.series[slug] : [];
+  if (c && Date.now() - c.t < TTL) return merge(base, c.v);
   try {
     const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/videos/' + slug, { headers:{ 'Accept':'application/vnd.github+json' } });
     if (!r.ok) throw new Error('http ' + r.status);
@@ -68,10 +89,10 @@ async function listSeries(slug) {
     const v = (Array.isArray(arr) ? arr : []).filter(f => f.type === 'file' && /\.(mp4|webm|mov)$/i.test(f.name))
       .map(f => ({ file:f.name, size:f.size || 0 }));
     store(key, { t:Date.now(), v });
-    return v;
+    return merge(base, v);
   } catch (e) {
-    if (c && c.v) return c.v;
-    return seedFor(slug);
+    if (c && c.v) return merge(base, c.v);
+    return base.length ? base : seedFor(slug);
   }
 }
 
