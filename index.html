@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#5C3268">
+<title>مكتبة الفيديوهات — تعليم برمجة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --plum:#5C3268; --plum-d:#42224b; --pist:#BCD1C7; --blush:#E8DEDE;
+  --bg:#FBF8F7; --card:#fff; --ink:#2A1B2E; --muted:#7c6b80; --line:#efe7ea;
+  --r:18px; --shadow:0 6px 18px rgba(92,50,104,.08);
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.6;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+a{color:inherit;text-decoration:none}
+header.top{
+  background:linear-gradient(160deg,var(--plum) 0%,var(--plum-d) 100%);
+  color:#fff; padding:calc(18px + env(safe-area-inset-top)) 18px 22px;
+  border-radius:0 0 26px 26px; box-shadow:0 10px 26px rgba(92,50,104,.22);
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;opacity:.85;letter-spacing:.2px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--pist)}
+h1{margin:6px 0 2px;font-size:24px;font-weight:800;letter-spacing:-.2px}
+.sub{font-size:13px;opacity:.85}
+.stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:12px}
+.wrap{padding:16px 14px 0;max-width:720px;margin:0 auto}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.search input{border:0;outline:0;font:inherit;font-size:14px;flex:1;background:transparent;color:var(--ink)}
+.search input::placeholder{color:#a99cae}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:330px){.grid{grid-template-columns:1fr}}
+.series{
+  background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
+  display:flex;flex-direction:column;border:1px solid var(--line);position:relative;
+}
+.series .cap{height:6px;background:var(--accent,#BCD1C7)}
+.series .body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.series .ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;background:#f4eef5;color:var(--plum);margin-bottom:2px}
+.series h2{margin:0;font-size:15px;font-weight:800}
+.series p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.45;min-height:32px}
+.series .meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:auto;padding-top:6px}
+.pill{background:#f3edf4;color:var(--plum);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600}
+.pill.soon{background:#f6f4f5;color:#9c8fa1}
+.bar{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow);color:var(--plum)}
+h2.sect{margin:0;font-size:17px;font-weight:800}
+.cards{display:flex;flex-direction:column;gap:12px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.thumb{position:relative;background:#efe8ef;cursor:pointer;overflow:hidden}
+.thumb .frame{position:relative;width:100%;aspect-ratio:16/9}
+.thumb.vertical .frame{aspect-ratio:16/9}
+.thumb.vertical .poster{object-fit:contain;position:relative;z-index:1}
+.thumb .blur{position:absolute;inset:-10px;background-size:cover;background-position:center;filter:blur(18px) brightness(.45);transform:scale(1.06)}
+.poster{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(20,10,24,.35),rgba(20,10,24,0));opacity:1}
+.thumb .play span{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.thumb .play svg{margin-inline-start:3px}
+.badge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(20,10,24,.7);color:#fff;font-size:11px;padding:2px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.vbody{padding:11px 13px 13px}
+.vtitle{margin:0 0 4px;font-size:14.5px;font-weight:700;line-height:1.45}
+.vmeta{font-size:11.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.actions{display:flex;gap:8px;margin-top:11px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;padding:11px 10px;font-size:13.5px;font-weight:700;font-family:inherit;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--plum);color:#fff}
+.btn.ghost{background:#fff;color:var(--plum);border-color:#e3d7e6}
+.btn svg{flex:none}
+.empty{background:#fff;border:1px dashed #ddcedd;border-radius:var(--r);padding:22px 16px;text-align:center;color:var(--muted);font-size:13px}
+.empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.foot{text-align:center;color:#a99cae;font-size:11px;margin:24px 0 6px;line-height:1.7}
+.sheet{position:fixed;inset:0;background:rgba(18,8,22,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.sheet.on{display:flex}
+.player{background:#000;border-radius:16px;overflow:hidden;width:100%;max-width:720px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.player video{width:100%;max-height:74vh;display:block;background:#000}
+.pbar{display:flex;gap:8px;padding:10px;background:#140c18}
+.pbar .btn{padding:10px}
+.pbar .btn.ghost{background:#241a29;color:#fff;border-color:#3a2c40}
+.close{position:absolute;top:12px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:#2A1B2E}
+.hint{display:none}
+@media(display-mode:standalone){.hint{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span> تعليم برمجة</div>
+  <h1>مكتبة الفيديوهات</h1>
+  <div class="sub">كل فيديو في سلسلته، وتنزيله على الموبايل بجودته الأصلية</div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="wrap">
+  <div id="app"></div>
+  <div class="foot">أضف الصفحة للشاشة الرئيسية عشان تفتح زي التطبيق.<br>الفيديوهات بتوصل هنا أول ما تخلص.</div>
+</div>
+<div class="sheet" id="sheet">
+  <div class="player">
+    <video id="player" controls playsinline preload="none"></video>
+    <div class="pbar">
+      <a class="btn primary" id="dlBtn" download>⬇ تنزيل النسخة الأصلية</a>
+      <button class="btn ghost" id="closeBtn">إغلاق</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
