@@ -15,6 +15,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: strip upload name suffixes like " (2)"
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          changed = []
+          for base in ("videos", "posters"):
+              for root, dirs, files in os.walk(base):
+                  for f in files:
+                      m = re.match(r"^(.*) \((\d+)\)(\.[^.]+)$", f)
+                      if not m:
+                          continue
+                      clean = m.group(1) + m.group(3)
+                      src = os.path.join(root, f)
+                      dst = os.path.join(root, clean)
+                      if os.path.exists(dst):
+                          continue
+                      os.rename(src, dst)
+                      changed.append((src, dst))
+          if changed:
+              subprocess.run(["git", "add", "-A", "videos", "posters"], check=True)
+              subprocess.run(["git", "config", "user.name", "library-bot"], check=True)
+              subprocess.run(["git", "config", "user.email", "actions@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "commit", "-m", "strip upload name suffixes"], check=True)
+              subprocess.run(["git", "push"], check=True)
+              print("renamed", changed)
+          else:
+              print("nothing to rename")
+          PY
       - name: rebuild data/library.json (merge, never drop Drive-backed videos)
         run: |
           python3 - <<'PY'
