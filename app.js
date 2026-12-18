@@ -53,7 +53,7 @@ function kindFor(slug, file) {
   const s = seedFor(slug).find(v => v.file === file);
   if (s && s.kind) return s.kind;
   const n = file.toLowerCase();
-  if (/(short|reel|vert|9x16|tiktok)/.test(n)) return 'reel';
+  if (/(short|reel|vert|9x16|tiktok|ريل|شورت)/.test(n)) return 'reel';
   return KIND_BY_SERIES[slug] || 'long';
 }
 
@@ -114,6 +114,16 @@ function videoCard(slug, v) {
       '</div>' +
     '</div>';
   el.querySelectorAll('[data-play]').forEach(n => n.addEventListener('click', e => { e.preventDefault(); play(title, url); }));
+  const meta = el.querySelector('.vmeta span');
+  const probe = document.createElement('video');
+  probe.preload = 'metadata'; probe.muted = true; probe.src = url;
+  probe.addEventListener('loadedmetadata', () => {
+    if (isFinite(probe.duration) && probe.duration > 0) {
+      rememberDur(slug, v.file, probe.duration);
+      if (meta) meta.textContent = durOf(slug, v.file);
+      probe.removeAttribute('src'); probe.load();
+    }
+  }, { once: true });
   const img = el.querySelector('.poster');
   img.addEventListener('error', () => { img.style.display = 'none'; el.querySelector('.frame').style.background = 'linear-gradient(135deg,#5C3268,#9a7aa4)'; });
   return el;
