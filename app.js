@@ -21,7 +21,7 @@ const SEED = {
   ]
 };
 
-const TTL = 10 * 60 * 1000;
+const TTL = 90 * 1000;
 const $ = (s, r) => (r || document).querySelector(s);
 const app = $('#app');
 const state = { cache:{}, videos:{}, series:null, q:'' };
@@ -246,7 +246,12 @@ input.addEventListener('input', () => {
 document.querySelector('.wrap').insertBefore(searchBox, app);
 
 window.addEventListener('hashchange', route);
-route();
+let lastRoute = 0;
+async function boot() { lastRoute = Date.now(); await route(); }
+boot();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && Date.now() - lastRoute > TTL && !$('#sheet').classList.contains('on')) boot();
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
