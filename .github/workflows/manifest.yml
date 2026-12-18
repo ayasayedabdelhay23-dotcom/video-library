@@ -15,12 +15,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: rebuild data/library.json
+      - name: rebuild data/library.json (merge, never drop Drive-backed videos)
         run: |
           python3 - <<'PY'
           import json, os
+          path = "data/library.json"
+          old = {}
+          if os.path.exists(path):
+              try:
+                  old = json.load(open(path, encoding="utf-8")).get("series", {})
+              except Exception:
+                  old = {}
+          known_drive = {}
+          for slug, items in old.items():
+              for it in items:
+                  if it.get("drive"):
+                      known_drive[(slug, it["file"])] = it["drive"]
+
           out = {"series": {}}
           root = "videos"
+          seen = set()
           if os.path.isdir(root):
               for slug in sorted(os.listdir(root)):
                   d = os.path.join(root, slug)
@@ -29,10 +43,22 @@ jobs:
                   items = []
                   for f in sorted(os.listdir(d)):
                       if f.lower().endswith((".mp4", ".webm", ".mov")):
-                          items.append({"file": f, "size": os.path.getsize(os.path.join(d, f))})
+                          entry = {"file": f, "size": os.path.getsize(os.path.join(d, f))}
+                          drive = known_drive.get((slug, f))
+                          if drive:
+                              entry["drive"] = drive
+                          items.append(entry)
+                          seen.add((slug, f))
                   out["series"][slug] = items
+
+          # keep entries that live only in Drive (no repo file), so a migrated video never disappears
+          for slug, items in old.items():
+              for it in items:
+                  if it.get("drive") and (slug, it["file"]) not in seen:
+                      out["series"].setdefault(slug, []).append(it)
+
           os.makedirs("data", exist_ok=True)
-          with open("data/library.json", "w", encoding="utf-8") as fh:
+          with open(path, "w", encoding="utf-8") as fh:
               json.dump(out, fh, ensure_ascii=False, indent=1)
           PY
       - name: commit if changed
