@@ -107,14 +107,14 @@ function videoCard(slug, v) {
     '</div>' +
     '<div class="vbody">' +
       '<h3 class="vtitle">' + title + '</h3>' +
-      '<div class="vmeta"><span>' + (dur || '—') + '</span><span>·</span><span>' + fmtSize(v.size) + '</span></div>' +
+      '<div class="vmeta"><span class="js-dur">' + (dur || '') + '</span><span>' + fmtSize(v.size) + '</span></div>' +
       '<div class="actions">' +
         '<button class="btn primary" data-play="1">▶ تشغيل</button>' +
         '<a class="btn ghost" download="' + title.replace(/"/g,'') + '.mp4" href="' + url + '">⬇ تنزيل</a>' +
       '</div>' +
     '</div>';
   el.querySelectorAll('[data-play]').forEach(n => n.addEventListener('click', e => { e.preventDefault(); play(title, url); }));
-  const meta = el.querySelector('.vmeta span');
+  const meta = el.querySelector('.js-dur');
   const probe = document.createElement('video');
   probe.preload = 'metadata'; probe.muted = true; probe.src = url;
   probe.addEventListener('loadedmetadata', () => {
