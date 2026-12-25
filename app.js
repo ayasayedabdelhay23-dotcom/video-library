@@ -47,7 +47,7 @@ function titleFor(slug, file) {
   const t = load('vl:titles') || {};
   if (t[slug + '/' + file]) return t[slug + '/' + file];
   const s = seedFor(slug).find(v => v.file === file);
-  return s ? s.title : pretty(file);
+  return (s && s.title) ? s.title : pretty(file);
 }
 
 function kindFor(slug, file) {
